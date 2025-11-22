@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="theme-color" content="#2d3331" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <title>Paper.io 2 | 3kh0</title>
+    <title>Snail Trail</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/png" href="images/icon192.png" />
     <link rel="shortcut icon" type="image/png" href="images/icon192.png" />
@@ -12,17 +12,20 @@
     <link rel="stylesheet" href="css/style3.css" />
   </head>
   <body>
-    <script type="text/javascript" src="/js/main.js"></script>
     <script type="text/javascript" src="js/window.js"></script>
     <script type="text/javascript" src="js/loader.js"></script>
+    <script type="text/javascript" src="js/snail_skin.js"></script>
     <script type="text/javascript" src="js/app-new-gm.js?26"></script>
     <div id="game">
       <canvas class="fadein" id="view" width="922" height="888"></canvas>
+      <canvas id="minimap" width="200" height="200" style="position: absolute !important; bottom: 10px !important; right: 10px !important; top: auto !important; left: auto !important; z-index: 100 !important; background: transparent; border: none; border-radius: 50%; pointer-events: none;"></canvas>
       <div id="ui_overlay"></div>
       <div id="ui" class="">
         <div id="left_side"></div>
         <div class="uibox">
-          <div class="logo"><img src="images/logo.png" /></div>
+          <div class="logo">
+        <h1 style="font-family: 'PT Sans Caption', sans-serif; font-size: 60px; color: #56a130; text-shadow: 2px 2px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff; margin: 0; line-height: 100px;">Snail Trail</h1>
+      </div>
           <div class="tips"><div class="tip">Bite enemy tails but don't let them bite yours!</div></div>
           <form class="play"><input type="text" id="nick" name="nick" autocomplete="off" placeholder="Your name" maxlength="12" /><button id="play" name="play" class="yellow">PLAY</button></form>
           <div id="adbanner"></div>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Snail Skin Preview</title>
+    <style>
+        body { background-color: #2d3331; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        canvas { background-color: #fff; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <canvas id="preview" width="400" height="400"></canvas>
+    <script>
+        const canvas = document.getElementById('preview');
+        const ctx = canvas.getContext('2d');
+        
+        // Mock constants and variables
+        const PLAYER_RADIUS = 20;
+        
+        // Mock player object
+        const p = {
+            x: 200,
+            y: 200,
+            angle: Math.PI / 4,
+            color: {
+                main: '#e74c3c',
+                stroke: '#c0392b'
+            },
+            rank: 1,
+            name: "SnailPlayer"
+        };
+
+        // The user's snail skin function
+        function drawPlayerBody(p) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            
+            // Shadow
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+            ctx.shadowBlur = 15;
+            ctx.shadowOffsetX = 3;
+            ctx.shadowOffsetY = 3;
+            
+            // Tail
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.beginPath();
+            ctx.moveTo(-PLAYER_RADIUS, PLAYER_RADIUS * 0.4);
+            ctx.quadraticCurveTo(-PLAYER_RADIUS * 1.7, PLAYER_RADIUS * 0.25, -PLAYER_RADIUS * 1.9, 0);
+            ctx.quadraticCurveTo(-PLAYER_RADIUS * 1.7, -PLAYER_RADIUS * 0.25, -PLAYER_RADIUS, -PLAYER_RADIUS * 0.4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = p.color.stroke;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Shell
+            ctx.shadowColor = p.color.stroke;
+            ctx.shadowBlur = 20;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+            ctx.fillStyle = p.color.main;
+            ctx.beginPath();
+            // Note: roundRect might need a polyfill in older browsers/environments
+            if (ctx.roundRect) {
+                ctx.roundRect(-PLAYER_RADIUS, -PLAYER_RADIUS, PLAYER_RADIUS * 2, PLAYER_RADIUS * 2, 5);
+            } else {
+                ctx.rect(-PLAYER_RADIUS, -PLAYER_RADIUS, PLAYER_RADIUS * 2, PLAYER_RADIUS * 2);
+            }
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = p.color.stroke;
+            ctx.stroke();
+            
+            // Spiral
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, PLAYER_RADIUS * 0.6, 0, Math.PI * 1.5);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(0, 0, PLAYER_RADIUS * 0.3, 0, Math.PI * 1.8);
+            ctx.stroke();
+            
+            // Body
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.beginPath();
+            ctx.ellipse(PLAYER_RADIUS * 0.7, 0, PLAYER_RADIUS * 0.6, PLAYER_RADIUS * 0.4, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = p.color.stroke;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Eyes
+            ctx.strokeStyle = 'rgba(100, 80, 80, 0.8)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(PLAYER_RADIUS * 0.7, -PLAYER_RADIUS * 0.2);
+            ctx.lineTo(PLAYER_RADIUS * 1.1, -PLAYER_RADIUS * 0.5);
+            ctx.moveTo(PLAYER_RADIUS * 0.7, PLAYER_RADIUS * 0.2);
+            ctx.lineTo(PLAYER_RADIUS * 1.1, PLAYER_RADIUS * 0.5);
+            ctx.stroke();
+            
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(PLAYER_RADIUS * 1.1, -PLAYER_RADIUS * 0.5, 2, 0, Math.PI * 2);
+            ctx.arc(PLAYER_RADIUS * 1.1, PLAYER_RADIUS * 0.5, 2, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Crown if rank 1
+            if (p.rank === 1) {
+                ctx.save();
+                ctx.rotate(-p.angle); 
+                ctx.translate(0, -PLAYER_RADIUS * 1.5);
+                ctx.fillStyle = '#fbbf24'; // Gold
+                ctx.strokeStyle = '#b45309';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(-10, 0);
+                ctx.lineTo(-10, -10);
+                ctx.lineTo(-5, -5);
+                ctx.lineTo(0, -15);
+                ctx.lineTo(5, -5);
+                ctx.lineTo(10, -10);
+                ctx.lineTo(10, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+            
+            // Name
+            ctx.save();
+            ctx.rotate(-p.angle); // Keep text upright
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 3;
+            ctx.font = 'bold 14px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.strokeText(p.name, 0, -PLAYER_RADIUS * 1.8 - (p.rank === 1 ? 15 : 0));
+            ctx.fillText(p.name, 0, -PLAYER_RADIUS * 1.8 - (p.rank === 1 ? 15 : 0));
+            ctx.restore();
+            
+            ctx.restore();
+        }
+
+        // Animation loop to show rotation
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw grid
+            ctx.strokeStyle = '#eee';
+            ctx.lineWidth = 1;
+            for(let i=0; i<canvas.width; i+=20) {
+                ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,canvas.height); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(canvas.width,i); ctx.stroke();
+            }
+
+            p.angle += 0.01;
+            drawPlayerBody(p);
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+    </script>
+</body>
+</html>

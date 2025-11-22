@@ -356,6 +356,24 @@ button.disabled:active {
   display: block;
 }
 
+#minimap {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  width: 200px;
+  height: 200px;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.5);
+  border: 3px solid #56a130;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+#lng {
+  display: none !important;
+}
+
 #paperio-site_multisize {
   position: absolute;
   text-align: center;
